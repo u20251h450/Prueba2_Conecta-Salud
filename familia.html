@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Salud | Familia - Gestión Familiar y Comparador</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="familia">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <div>
+          <p class="brand-name">Conecta Salud</p>
+          <p class="brand-tagline">Atención médica clara y accesible</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Trabajadores</a></li>
+          <li><a href="familia.html" class="nav-link" aria-current="page">Familia</a></li>
+          <li><a href="inclusivo.html" class="nav-link">Inclusivo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container main-content">
+    <section class="page-banner" aria-labelledby="titulo-familia">
+      <div class="banner-flex">
+        <div>
+          <h1 id="titulo-familia">Gestión Familiar y Comparador</h1>
+          <p class="banner-subtitle">Compara disponibilidad real, costos y distancias antes de trasladarte con tu familia.</p>
+        </div>
+
+        <fieldset class="profile-switcher">
+          <legend>Perfil activo</legend>
+          <div class="segmented-group">
+            <button type="button" class="btn-segment is-active" data-profile="Ana" aria-pressed="true">
+              Ana (Yo)
+            </button>
+            <button type="button" class="btn-segment" data-profile="Luis" aria-pressed="false">
+              Luis (Hijo)
+            </button>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="privacy-banner">
+        <p><strong>Privacidad: Solo sedes autorizadas</strong></p>
+        <button type="button" id="btn-privacidad" class="btn btn-light-outline" aria-expanded="false" aria-controls="panel-privacidad">
+          Ver qué datos se comparten
+        </button>
+      </div>
+
+      <div id="panel-privacidad" class="collapsible-panel hidden">
+        <p>Solo compartimos nombre, DNI y especialidad solicitada con las sedes habilitadas en tu seguro familiar. Tu historial clínico completo permanece privado y puedes revocar permisos en cualquier momento.</p>
+      </div>
+    </section>
+
+    <div id="status-message" class="status-region" role="status" aria-live="polite">
+      Perfil activo: Ana (Yo). Comparando sedes con prioridad en cupos disponibles hoy.
+    </div>
+
+    <!-- Bloque Principal: Copiloto IA Comparador -->
+    <section class="card card-ai" aria-labelledby="titulo-comparador">
+      <div class="card-header">
+        <div>
+          <h2 id="titulo-comparador">Copiloto IA Comparador de Sedes y Costos</h2>
+          <p class="ai-disclaimer-inline">Orientativo según datos en tiempo real. Tú eliges y confirmas la sede final.</p>
+        </div>
+        <span class="badge badge-ai">Sugerido por IA</span>
+      </div>
+
+      <fieldset class="priority-fieldset">
+        <legend>Ordenar y resaltar según tu prioridad:</legend>
+        <div class="priority-controls">
+          <button type="button" class="btn-chip is-active" data-priority="cupos" aria-pressed="true">
+            Cupos disponibles hoy
+          </button>
+          <button type="button" class="btn-chip" data-priority="costo" aria-pressed="false">
+            Menor costo
+          </button>
+          <button type="button" class="btn-chip" data-priority="distancia" aria-pressed="false">
+            Más cercana
+          </button>
+        </div>
+      </fieldset>
+
+      <div class="table-wrapper">
+        <table class="compare-table">
+          <caption class="sr-only">Comparativa entre Sede San Isidro y Sede Surco</caption>
+          <thead>
+            <tr>
+              <th scope="col">Criterio</th>
+              <th scope="col" id="col-san-isidro" class="col-highlight">Sede San Isidro</th>
+              <th scope="col" id="col-surco">Sede Surco</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-row="cupos" class="row-highlight">
+              <th scope="row">Disponibilidad en tiempo real</th>
+              <td>
+                <span class="badge badge-success">Cupos hoy (Act. hace 10 min)</span>
+              </td>
+              <td>
+                <span class="badge badge-muted">Sin cupo hoy</span>
+              </td>
+            </tr>
+            <tr data-row="costo">
+              <th scope="row">Costo consulta</th>
+              <td><strong>S/ 85.00</strong></td>
+              <td><strong>S/ 70.00</strong></td>
+            </tr>
+            <tr data-row="distancia">
+              <th scope="row">Ubicación</th>
+              <td>A 1.5 km</td>
+              <td>A 6.2 km</td>
+            </tr>
+            <tr data-row="opiniones">
+              <th scope="row">Resumen de experiencias IA</th>
+              <td>
+                <p><strong>4.8/5</strong> (Basado en 120 opiniones verificadas)</p>
+                <button type="button" id="btn-ver-por-que" class="btn-link" aria-expanded="false" aria-controls="detalle-opiniones-ia">
+                  Ver por qué
+                </button>
+                <div id="detalle-opiniones-ia" class="inline-explain hidden">
+                  Las familias destacan puntualidad promedio de 8 min, sala de espera pediátrica y trato claro del personal.
+                </div>
+              </td>
+              <td>
+                <p><strong>4.5/5</strong> (Basado en 95 opiniones)</p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Acción</th>
+              <td>
+                <button type="button" id="btn-reservar-familia" class="btn btn-primary">
+                  Reservar para Ana
+                </button>
+              </td>
+              <td>
+                <button type="button" class="btn btn-disabled" disabled aria-disabled="true">
+                  Sin disponibilidad
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Panel de confirmación explícita antes de reservar -->
+      <div id="confirmacion-familia" class="confirm-box hidden" aria-live="polite">
+        <p id="confirmacion-familia-texto"></p>
+        <div class="action-group">
+          <button type="button" id="btn-confirmar-familia-final" class="btn btn-primary">
+            Confirmar reserva definitiva
+          </button>
+          <button type="button" id="btn-cancelar-familia-final" class="btn btn-secondary">
+            Editar o cancelar
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Conecta Salud · Prototipo HCI de Accesibilidad Web (WCAG 2.1 AA)</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

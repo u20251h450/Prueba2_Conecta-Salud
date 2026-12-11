@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Salud | Trabajadores - Mi Salud al Día</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="trabajadores">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <div>
+          <p class="brand-name">Conecta Salud</p>
+          <p class="brand-tagline">Atención médica clara y accesible</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link" aria-current="page">Trabajadores</a></li>
+          <li><a href="familia.html" class="nav-link">Familia</a></li>
+          <li><a href="inclusivo.html" class="nav-link">Inclusivo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container main-content">
+    <section class="page-banner" aria-labelledby="titulo-trabajadores">
+      <h1 id="titulo-trabajadores">Mi Salud al Día (Antes · Durante · Después)</h1>
+      <p class="banner-subtitle">Gestiona tus citas en segundos con prevención de duplicados y recordatorios oportunos.</p>
+    </section>
+
+    <div id="status-message" class="status-region" role="status" aria-live="polite">
+      Panel cargado. Tienes 1 cita confirmada y 1 sugerencia inteligente disponible.
+    </div>
+
+    <div class="two-col-grid">
+      <!-- COLUMNA IZQUIERDA -->
+      <div class="col-stack">
+        <!-- Tarjeta A: Cita Confirmada -->
+        <section class="card" aria-labelledby="titulo-cita-confirmada">
+          <div class="card-header">
+            <h2 id="titulo-cita-confirmada">Cita Confirmada (ID #9104)</h2>
+            <span id="cita-estado-badge" class="badge badge-success">Registro exitoso 09:42 AM</span>
+          </div>
+
+          <dl class="detail-list">
+            <div class="detail-row">
+              <dt>Especialidad y sede</dt>
+              <dd id="cita-especialidad">Cardiología - Sede San Miguel</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Fecha y hora</dt>
+              <dd id="cita-fecha">Viernes 14 Dic · 6:30 PM</dd>
+            </div>
+          </dl>
+
+          <div class="action-group">
+            <button type="button" class="btn btn-disabled" disabled aria-disabled="true">
+              Ya confirmada (No duplicar)
+            </button>
+            <button type="button" id="btn-reprogramar" class="btn btn-primary">
+              Reprogramar en 1 clic
+            </button>
+            <button type="button" id="btn-cancelar-cita" class="btn btn-outline-danger">
+              Cancelar cita
+            </button>
+          </div>
+        </section>
+
+        <!-- Tarjeta B: Formulario Agendar Nueva Atención -->
+        <section class="card" aria-labelledby="titulo-nueva-atencion">
+          <div class="card-header">
+            <h2 id="titulo-nueva-atencion">Agendar Nueva Atención (3 pasos rápidos)</h2>
+          </div>
+
+          <form id="form-nueva-cita" class="compact-form" novalidate>
+            <fieldset class="form-fieldset">
+              <legend>Completa los datos y confirma antes de reservar</legend>
+
+              <div class="form-field">
+                <label for="select-especialidad">1. Especialidad</label>
+                <select id="select-especialidad" name="especialidad" required>
+                  <option value="Medicina General - Sede San Miguel">Medicina General - Sede San Miguel</option>
+                  <option value="Chequeo Preventivo - Sede Miraflores">Chequeo Preventivo - Sede Miraflores</option>
+                  <option value="Dermatología - Sede San Isidro">Dermatología - Sede San Isidro</option>
+                  <option value="Cardiología - Sede San Miguel">Cardiología - Sede San Miguel</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="select-hora">2. Hora disponible</label>
+                <select id="select-hora" name="hora" required>
+                  <option value="Lunes 17 Dic · 6:30 PM">Lunes 17 Dic · 6:30 PM</option>
+                  <option value="Martes 18 Dic · 7:00 PM">Martes 18 Dic · 7:00 PM</option>
+                  <option value="Miércoles 19 Dic · 7:30 PM">Miércoles 19 Dic · 7:30 PM</option>
+                </select>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="btn-confirmar-reserva" class="btn btn-primary btn-full">
+                  3. Confirmar reserva
+                </button>
+                <button type="button" id="btn-nueva-otra" class="btn btn-secondary btn-full hidden">
+                  Agendar otra atención
+                </button>
+              </div>
+            </fieldset>
+          </form>
+        </section>
+      </div>
+
+      <!-- COLUMNA DERECHA -->
+      <div class="col-stack">
+        <!-- Módulo IA: Triaje y Horarios -->
+        <section id="modulo-ia-horarios" class="card card-ai" aria-labelledby="titulo-ia-horarios">
+          <div class="card-header">
+            <h2 id="titulo-ia-horarios">Asistente IA de Triaje y Horarios</h2>
+            <span class="badge badge-ai">Sugerido por IA</span>
+          </div>
+
+          <p class="ai-disclaimer">
+            <strong>Aviso:</strong> Orientativo, no reemplaza consulta médica.
+          </p>
+
+          <div class="ai-recommendation">
+            <p class="ai-title">Chequeo Preventivo - Sede Miraflores</p>
+            <p class="ai-explain">
+              <strong>¿Por qué ves esto?</strong> Sugerido según tu horario libre habitual después de las 6:00 p.m.
+            </p>
+          </div>
+
+          <div class="action-group">
+            <button type="button" id="btn-revisar-ia" class="btn btn-primary">
+              Revisar y agendar
+            </button>
+            <button type="button" id="btn-descartar-ia" class="btn btn-secondary">
+              Descartar sugerencia
+            </button>
+          </div>
+        </section>
+
+        <!-- Estado tras descartar sugerencia (recuperación ante errores) -->
+        <section id="modulo-ia-descartado" class="card hidden" aria-live="polite">
+          <p class="muted-text">Sugerencia descartada. Puedes agendar manualmente cuando lo necesites.</p>
+          <button type="button" id="btn-restaurar-ia" class="btn btn-secondary">
+            Volver a mostrar sugerencia
+          </button>
+        </section>
+
+        <!-- Tarjeta: Buzón de Indicaciones y Alertas -->
+        <section class="card" aria-labelledby="titulo-buzon">
+          <div class="card-header">
+            <h2 id="titulo-buzon">Buzón de Indicaciones y Alertas (Después)</h2>
+          </div>
+
+          <div class="alert-box">
+            <p class="alert-title">Examen de sangre: Ayuno de 8 horas</p>
+            <p class="muted-text">Solo puedes beber agua natural antes de la toma de muestra.</p>
+          </div>
+
+          <div class="action-group">
+            <button type="button" id="btn-recordatorio" class="btn btn-primary" aria-pressed="false">
+              Recordatorio: Jue 8:00 PM
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Conecta Salud · Prototipo HCI de Accesibilidad Web (WCAG 2.1 AA)</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

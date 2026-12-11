@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Salud | Inclusivo - Atención Guiada</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="inclusivo" class="inclusive-mode">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <div>
+          <p class="brand-name">Conecta Salud</p>
+          <p class="brand-tagline">Atención médica clara y accesible</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Trabajadores</a></li>
+          <li><a href="familia.html" class="nav-link">Familia</a></li>
+          <li><a href="inclusivo.html" class="nav-link" aria-current="page">Inclusivo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container main-content">
+    <section class="page-banner" aria-labelledby="titulo-inclusivo">
+      <h1 id="titulo-inclusivo">Atención Guiada</h1>
+      <p id="indicador-paso" class="progress-pill">
+        Atención Guiada (Paso 1 de 2 - Guardado automático activo)
+      </p>
+
+      <div class="accessibility-toolbar" role="region" aria-label="Controles de accesibilidad y ayuda">
+        <button type="button" id="btn-texto-grande" class="btn btn-light-solid" aria-pressed="false">
+          Aumentar texto (A+)
+        </button>
+        <button type="button" id="btn-acompanante" class="btn btn-accent-active" aria-pressed="true">
+          Modo Acompañante Familiar: Activo
+        </button>
+        <a href="index.html" id="btn-salida-manual" class="btn btn-light-outline">
+          Usar botones tradicionales
+        </a>
+      </div>
+    </section>
+
+    <div id="status-message" class="status-region" role="status" aria-live="polite">
+      Estás en el Paso 1 de 2. Tus avances se guardan automáticamente.
+    </div>
+
+    <div class="two-col-grid inclusive-grid">
+      <!-- COLUMNA IZQUIERDA: Asistente Multimodal -->
+      <section class="card card-ai card-inclusive" aria-labelledby="titulo-voz-texto">
+        <div class="card-header">
+          <h2 id="titulo-voz-texto">Asistente por Voz y Texto</h2>
+          <span class="badge badge-ai">Sugerido por IA</span>
+        </div>
+
+        <p class="ai-disclaimer">
+          Orientativo, no reemplaza consulta médica. Siempre podrás corregir lo que el sistema entendió.
+        </p>
+
+        <div class="form-field">
+          <label for="input-pedido" class="large-label">
+            Dinos con tus palabras qué necesitas consultar
+          </label>
+          <textarea
+            id="input-pedido"
+            rows="4"
+            placeholder="Ejemplo: Quiero revisar mi presión arterial mañana temprano">Quiero revisar mi presión arterial mañana temprano</textarea>
+        </div>
+
+        <div class="action-group inclusive-actions">
+          <button type="button" id="btn-hablar-voz" class="btn btn-secondary btn-lg">
+            Hablar por voz (Simulado)
+          </button>
+          <button type="button" id="btn-analizar-pedido" class="btn btn-primary btn-lg">
+            Analizar pedido
+          </button>
+        </div>
+
+        <fieldset class="confirm-fieldset">
+          <legend>Revisa o corrige lo entendido antes de aceptar</legend>
+          <label for="input-confirmacion-ia" class="sr-only">Resumen editable del pedido entendido por la IA</label>
+          <textarea
+            id="input-confirmacion-ia"
+            rows="3">Motivo: Control de presión arterial | Horario preferido: Mañana temprano (8:00 AM - 10:00 AM)</textarea>
+          <div class="action-group">
+            <button type="button" id="btn-aceptar-entendido" class="btn btn-primary btn-lg">
+              Sí, es correcto
+            </button>
+            <button type="button" id="btn-limpiar-entendido" class="btn btn-secondary btn-lg">
+              Borrar y escribir de nuevo
+            </button>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- COLUMNA DERECHA: Indicaciones en Lenguaje Claro -->
+      <section class="card card-inclusive" aria-labelledby="titulo-lenguaje-claro">
+        <div class="card-header">
+          <h2 id="titulo-lenguaje-claro">Tus Indicaciones en Lenguaje Claro</h2>
+        </div>
+
+        <div class="clear-instruction">
+          <p class="instruction-heading">Receta: Tomar 1 pastilla cada 12 horas</p>
+          <p class="muted-text">Por ejemplo: una a las 8:00 de la mañana y otra a las 8:00 de la noche.</p>
+        </div>
+
+        <div class="medical-term-box">
+          <div class="term-header">
+            <p class="instruction-heading">Examen indicado: <strong>Ecografía Doppler</strong></p>
+            <button
+              type="button"
+              id="btn-que-significa"
+              class="btn btn-secondary"
+              aria-expanded="false"
+              aria-controls="explicacion-doppler">
+              ? Qué significa
+            </button>
+          </div>
+
+          <div id="explicacion-doppler" class="plain-explanation hidden">
+            <p><strong>En palabras sencillas:</strong> Examen sin dolor con ultrasonido para ver cómo circula la sangre.</p>
+          </div>
+        </div>
+
+        <div class="step-nav-footer">
+          <button type="button" id="btn-paso-volver" class="btn btn-secondary btn-lg">
+            &lt; Volver
+          </button>
+          <button type="button" id="btn-paso-continuar" class="btn btn-primary btn-lg">
+            Continuar &gt;
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Conecta Salud · Prototipo HCI de Accesibilidad Web (WCAG 2.1 AA)</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
